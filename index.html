@@ -153,10 +153,10 @@
   var CONFIG = {
     groupName: '新新世纪南通战士 2025',
     groupDesc: '高中同学群',
-    groupUin : '',                                    // QQ 群号，留空则用下面的网页链接
-    biliMid  : '',                                    // B 站 mid，留空则用网页链接
+    groupUin : '956144329',                           // QQ 群号
+    biliMid  : '277692093',                           // B 站 mid
     qqWeb    : 'https://qm.qq.com/q/DOMrxYNBcG',      // 群二维码短链（兜底 / iPhone）
-    biliWeb  : ''                                     // 留空则自动拼 space.bilibili.com/{mid}
+    biliWeb  : 'https://space.bilibili.com/277692093' // B 站网页版兜底
   };
 
   /* ============================================================
@@ -297,10 +297,13 @@
     var menu = document.createElement('div');
     menu.className = 'menu';
 
-    if (CONFIG.groupUin || CONFIG.qqWeb) {
+    if (CONFIG.groupUin) {
       menu.appendChild(makeButton('打开 QQ 群', function () {
-        if (CONFIG.groupUin) jump(TARGETS.qq, CONFIG.groupUin);
-        else location.href = CONFIG.qqWeb;
+        jump(TARGETS.qq, CONFIG.groupUin);
+      }));
+    } else if (CONFIG.qqWeb) {
+      menu.appendChild(makeButton('打开 QQ 群', function () {
+        location.href = CONFIG.qqWeb;
       }));
     }
     if (CONFIG.biliMid) {
