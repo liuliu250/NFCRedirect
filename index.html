@@ -112,6 +112,34 @@
 
   .hint.show { opacity: 1; }
 
+  .extra-row {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .extra {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .06);
+    color: rgba(255, 255, 255, .78);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.4;
+    letter-spacing: .02em;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background .15s ease, opacity .15s ease;
+  }
+
+  .extra:active { background: rgba(255, 255, 255, .14); opacity: .8; }
+
   .foot {
     margin-top: 40px;
     padding-top: 20px;
@@ -140,6 +168,10 @@
 
   <p class="hint" id="hint"></p>
 
+  <div class="extra-row">
+    <button class="extra" id="biliBtn" type="button">B 站主页 ↗</button>
+  </div>
+
   <div class="foot">PCB · NFC</div>
 </div>
 
@@ -154,9 +186,9 @@
     groupName: '新新世纪南通战士 2025',
     groupDesc: '高中同学群',
     groupUin : '',                                    // QQ 群号，留空则用下面的网页链接
-    biliMid  : '',                                    // B 站 mid，留空则用网页链接
+    biliMid  : '277692093',                           // B 站 mid
     qqWeb    : 'https://qm.qq.com/q/DOMrxYNBcG',      // 群二维码短链（兜底 / iPhone）
-    biliWeb  : ''                                     // 留空则自动拼 space.bilibili.com/{mid}
+    biliWeb  : 'https://space.bilibili.com/277692093' // B 站网页版兜底
   };
 
   /* ============================================================
@@ -207,6 +239,7 @@
   var elSub    = document.getElementById('sub');
   var elActions= document.getElementById('actions');
   var elHint   = document.getElementById('hint');
+  var elBiliBtn= document.getElementById('biliBtn');
 
   /* ============================================================
    *  跳转
@@ -314,6 +347,13 @@
       return;
     }
     elActions.appendChild(menu);
+  }
+
+  // 常驻的 B 站入口：优先唤起 App，桌面自动落网页版
+  if (elBiliBtn) {
+    elBiliBtn.addEventListener('click', function () {
+      jump(TARGETS.bili, CONFIG.biliMid || '277692093');
+    });
   }
 
   render();
