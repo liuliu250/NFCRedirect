@@ -159,9 +159,9 @@
     groupName: '新新世纪南通战士 2025',
     groupDesc: '高中同学群',
     groupUin : '956144329',                           // QQ 群号
-    biliMid  : '277692093',                           // B 站 mid
+    biliBv   : 'BV1Gw4m1U72M',                        // B 站视频 BV 号
     qqWeb    : 'https://qm.qq.com/q/DOMrxYNBcG',      // 群二维码短链（兜底 / iPhone）
-    biliWeb  : 'https://space.bilibili.com/277692093' // B 站网页版兜底
+    biliWeb  : 'https://www.bilibili.com/video/BV1Gw4m1U72M'  // B 站网页版兜底
   };
 
   /* ============================================================
@@ -187,13 +187,13 @@
     },
     bili: {
       name  : 'B 站',
-      btn   : '打开 B 站主页',
+      btn   : 'B站官方二创',
       pkg   : 'tv.danmaku.bili',
       scheme: 'bilibili',
-      uri   : function (id) { return 'bilibili://space/' + id; },
-      path  : function (id) { return 'space/' + id; },
+      uri   : function (id) { return 'bilibili://video/' + id; },
+      path  : function (id) { return 'video/' + id; },
       web   : function (id) {
-        return CONFIG.biliWeb || ('https://space.bilibili.com/' + id);
+        return CONFIG.biliWeb || ('https://www.bilibili.com/video/' + id);
       }
     }
   };
@@ -269,8 +269,8 @@
 
     // 带参数：单目标直跳
     if (t) {
-      var id = qs.get('uin') || qs.get('mid') || qs.get('id')
-            || (to === 'qq' ? CONFIG.groupUin : CONFIG.biliMid);
+      var id = qs.get('uin') || qs.get('bv') || qs.get('mid') || qs.get('id')
+            || (to === 'qq' ? CONFIG.groupUin : CONFIG.biliBv);
 
       if (!id) {
         // 没有 ID 但配了网页兜底 → 直接去网页
@@ -279,7 +279,7 @@
           location.replace(fallbackWeb);
           return;
         }
-        elHint.textContent = '缺少 ID 参数（uin / mid）。';
+        elHint.textContent = '缺少 ID 参数（uin / bv）。';
         elHint.classList.add('show');
         return;
       }
@@ -311,9 +311,9 @@
         location.href = CONFIG.qqWeb;
       }));
     }
-    if (CONFIG.biliMid) {
-      menu.appendChild(makeButton('打开 B 站主页', function () {
-        jump(TARGETS.bili, CONFIG.biliMid);
+    if (CONFIG.biliBv) {
+      menu.appendChild(makeButton('B站官方二创', function () {
+        jump(TARGETS.bili, CONFIG.biliBv);
       }));
     }
     if (!menu.children.length) {
