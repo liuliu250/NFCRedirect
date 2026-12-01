@@ -46,6 +46,8 @@
     to   { opacity: 1; transform: none; }
   }
 
+  picture { display: block; }
+
   .badge {
     width: 168px;
     height: 168px;
@@ -132,7 +134,10 @@
 </head>
 <body>
 <div class="wrap">
-  <img class="badge" src="assets/badge.png" alt="群徽章">
+  <picture>
+    <source srcset="assets/badge.webp" type="image/webp">
+    <img class="badge" src="assets/badge.png" alt="群徽章" width="168" height="168">
+  </picture>
   <h1 id="title">新新世纪南通战士 2025</h1>
   <p class="sub" id="sub">高中同学群</p>
 
