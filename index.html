@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14315c">
+<meta name="format-detection" content="telephone=no">
+<title>新新世纪南通战士 2025</title>
+<style>
+  :root {
+    --bg: #14315c;
+    --bg2: #1d4373;
+    --ink: #ffffff;
+    --dim: rgba(255, 255, 255, .62);
+    --line: rgba(255, 255, 255, .16);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, var(--bg2) 0%, var(--bg) 62%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    animation: rise .5s cubic-bezier(.22, .9, .3, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .badge {
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 26px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .22),
+                0 18px 44px rgba(0, 0, 0, .34);
+  }
+
+  h1 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin: 0 0 8px;
+    line-height: 1.4;
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--dim);
+    margin: 0 0 32px;
+    letter-spacing: .04em;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #14315c;
+    font-size: 15.5px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+
+  .btn:active { transform: scale(.975); opacity: .88; }
+
+  .alt {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: var(--dim);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--dim);
+    margin: 22px 0 0;
+    line-height: 1.7;
+    min-height: 1em;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+
+  .hint.show { opacity: 1; }
+
+  .foot {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: rgba(255, 255, 255, .34);
+    letter-spacing: .1em;
+  }
+
+  .menu { display: grid; gap: 12px; }
+
+  .menu .btn {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    border: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="badge" src="assets/badge.png" alt="群徽章">
+  <h1 id="title">新新世纪南通战士 2025</h1>
+  <p class="sub" id="sub">高中同学群</p>
+
+  <div id="actions"></div>
+
+  <p class="hint" id="hint"></p>
+
+  <div class="foot">PCB · NFC</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   *  配置区 —— 只改这里
+   * ============================================================ */
+  var CONFIG = {
+    groupName: '新新世纪南通战士 2025',
+    groupDesc: '高中同学群',
+    groupUin : '',                                    // QQ 群号，留空则用下面的网页链接
+    biliMid  : '',                                    // B 站 mid，留空则用网页链接
+    qqWeb    : 'https://qm.qq.com/q/DOMrxYNBcG',      // 群二维码短链（兜底 / iPhone）
+    biliWeb  : ''                                     // 留空则自动拼 space.bilibili.com/{mid}
+  };
+
+  /* ============================================================
+   *  目标定义
+   * ============================================================ */
+  var TARGETS = {
+    qq: {
+      name  : 'QQ 群',
+      btn   : '打开 QQ 群',
+      pkg   : 'com.tencent.mobileqq',
+      scheme: 'mqqapi',
+      uri   : function (id) {
+        return 'mqqapi://card/show_pslcard?src_type=internal&version=1'
+             + '&uin=' + id + '&card_type=group&source=qrcode';
+      },
+      path  : function (id) {
+        return 'card/show_pslcard?src_type=internal&version=1'
+             + '&uin=' + id + '&card_type=group&source=qrcode';
+      },
+      web   : function (id) {
+        return CONFIG.qqWeb || ('https://qm.qq.com/q/' + id);
+      }
+    },
+    bili: {
+      name  : 'B 站',
+      btn   : '打开 B 站主页',
+      pkg   : 'tv.danmaku.bili',
+      scheme: 'bilibili',
+      uri   : function (id) { return 'bilibili://space/' + id; },
+      path  : function (id) { return 'space/' + id; },
+      web   : function (id) {
+        return CONFIG.biliWeb || ('https://space.bilibili.com/' + id);
+      }
+    }
+  };
+
+  /* ============================================================
+   *  工具
+   * ============================================================ */
+  var qs = new URLSearchParams(location.search);
+
+  var UA = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(UA);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA)
+           || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var elTitle  = document.getElementById('title');
+  var elSub    = document.getElementById('sub');
+  var elActions= document.getElementById('actions');
+  var elHint   = document.getElementById('hint');
+
+  /* ============================================================
+   *  跳转
+   * ============================================================ */
+  function jump(t, id) {
+    // 桌面浏览器没有 scheme 可跳，直接去网页版
+    if (!isAndroid && !isIOS) {
+      location.href = t.web(id);
+      return;
+    }
+
+    var url;
+
+    if (isAndroid) {
+      // Chrome 原生支持 intent:// 语法，可锁定包名 + 指定兜底地址
+      url = 'intent://' + t.path(id)
+          + '#Intent;scheme=' + t.scheme
+          + ';package=' + t.pkg
+          + ';S.browser_fallback_url=' + encodeURIComponent(t.web(id))
+          + ';end';
+    } else {
+      // iOS / 其他：直接交给系统，Safari 会弹「在 XX 中打开」
+      url = t.uri(id);
+    }
+
+    location.href = url;
+
+    // 1.6 秒后还停在本页 → 说明被浏览器拦了，给提示
+    setTimeout(function () {
+      if (!document.hidden) {
+        elHint.textContent = '如果没反应，点上面的按钮再试一次。';
+        elHint.classList.add('show');
+      }
+    }, 1600);
+  }
+
+  function makeButton(label, handler) {
+    var b = document.createElement('button');
+    b.className = 'btn';
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', handler);
+    return b;
+  }
+
+  /* ============================================================
+   *  渲染
+   * ============================================================ */
+  function render() {
+    var to = (qs.get('to') || '').toLowerCase();
+    var t  = TARGETS[to];
+
+    elTitle.textContent = qs.get('t') || CONFIG.groupName;
+    elSub.textContent   = qs.get('d') || CONFIG.groupDesc;
+
+    // 带参数：单目标直跳
+    if (t) {
+      var id = qs.get('uin') || qs.get('mid') || qs.get('id')
+            || (to === 'qq' ? CONFIG.groupUin : CONFIG.biliMid);
+
+      if (!id) {
+        // 没有 ID 但配了网页兜底 → 直接去网页
+        var fallbackWeb = to === 'qq' ? CONFIG.qqWeb : CONFIG.biliWeb;
+        if (fallbackWeb) {
+          location.replace(fallbackWeb);
+          return;
+        }
+        elHint.textContent = '缺少 ID 参数（uin / mid）。';
+        elHint.classList.add('show');
+        return;
+      }
+
+      elActions.appendChild(makeButton(t.btn, function () { jump(t, id); }));
+      var alt = document.createElement('a');
+      alt.className = 'alt';
+      alt.href = t.web(id);
+      alt.textContent = '用网页打开';
+      elActions.appendChild(alt);
+
+      // 自动尝试一次（多数浏览器会拦，拦了就让用户点按钮）
+      if (qs.get('auto') !== '0' && (isAndroid || isIOS)) {
+        setTimeout(function () { jump(t, id); }, 400);
+      }
+      return;
+    }
+
+    // 无参数：给个选择菜单
+    var menu = document.createElement('div');
+    menu.className = 'menu';
+
+    if (CONFIG.groupUin || CONFIG.qqWeb) {
+      menu.appendChild(makeButton('打开 QQ 群', function () {
+        if (CONFIG.groupUin) jump(TARGETS.qq, CONFIG.groupUin);
+        else location.href = CONFIG.qqWeb;
+      }));
+    }
+    if (CONFIG.biliMid) {
+      menu.appendChild(makeButton('打开 B 站主页', function () {
+        jump(TARGETS.bili, CONFIG.biliMid);
+      }));
+    }
+    if (!menu.children.length) {
+      elHint.textContent = '还没配置跳转目标，请编辑 index.html 里的 CONFIG。';
+      elHint.classList.add('show');
+      return;
+    }
+    elActions.appendChild(menu);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
